@@ -149,9 +149,8 @@ def load_data() -> pd.DataFrame:
     df["tiene_tel"] = (
         (df["msisdn"].str.strip() != "") | (df["num_tel"].str.strip() != "")
     )
-    df["tel_display"] = df.apply(
-        lambda r: r["msisdn"] if r["msisdn"].strip() else r["num_tel"],
-        axis=1,
+    df["tel_display"] = df["msisdn"].where(
+        df["msisdn"].str.strip() != "", df["num_tel"]
     )
 
     # ── Nombre de display (preferir nombre_completo) ──────────────────────────
